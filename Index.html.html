@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sahel Scholars Network</title>
+  <style>
+    :root{
+      --navy:#062B55;
+      --navy2:#021C38;
+      --gold:#D99A1E;
+      --sand:#F7E9D0;
+      --cream:#FFF9EF;
+      --green:#2E6B4E;
+      --text:#14213D;
+      --muted:#64748B;
+      --line:#E5E7EB;
+      --white:#FFFFFF;
+      --shadow:0 18px 45px rgba(6,43,85,.16);
+      --radius:22px;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,Segoe UI,Roboto,Arial,sans-serif;color:var(--text);background:var(--cream);line-height:1.55}
+    a{text-decoration:none;color:inherit}
+    .container{width:min(1180px,92%);margin:auto}
+    header{position:sticky;top:0;z-index:50;background:rgba(255,249,239,.92);backdrop-filter:blur(14px);border-bottom:1px solid rgba(6,43,85,.08)}
+    .nav{height:78px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:900;color:var(--navy)}
+    .logo{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--navy),#0C4A83);display:grid;place-items:center;color:var(--gold);box-shadow:0 8px 18px rgba(0,0,0,.12);font-size:26px;border:3px solid var(--gold)}
+    .brand small{display:block;font-weight:700;font-size:11px;letter-spacing:.5px;color:#35516f;margin-top:-5px}
+    nav ul{display:flex;gap:24px;list-style:none;padding:0;margin:0;font-size:14px;font-weight:700;color:#1a2c46}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:0;border-radius:11px;padding:13px 20px;font-weight:800;cursor:pointer;transition:.25s;box-shadow:0 8px 18px rgba(0,0,0,.09)}
+    .btn:hover{transform:translateY(-2px)}
+    .btn-primary{background:var(--navy);color:white}.btn-gold{background:var(--gold);color:white}.btn-light{background:white;color:var(--navy);border:1px solid #dbe4ef}.btn-green{background:var(--green);color:white}
+    .mobile-menu{display:none;font-size:26px;color:var(--navy)}
+    .hero{position:relative;overflow:hidden;background:radial-gradient(circle at 70% 20%,rgba(217,154,30,.28),transparent 33%),linear-gradient(110deg,#fffaf1 0%,#fff7e6 45%,#f1d7a8 100%);}
+    .hero::after{content:"";position:absolute;inset:auto 0 0 0;height:130px;background:linear-gradient(180deg,transparent,var(--navy));opacity:.96}
+    .hero-inner{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;min-height:620px;align-items:center;gap:30px;padding:70px 0 160px}
+    .eyebrow{display:inline-flex;gap:8px;align-items:center;color:var(--gold);font-weight:900;letter-spacing:.12em;text-transform:uppercase;font-size:12px;margin-bottom:18px}
+    h1{font-size:clamp(38px,5vw,68px);line-height:1.02;margin:0 0 24px;color:var(--navy);letter-spacing:-2px}.gold{color:var(--gold)}
+    .hero p{font-size:18px;max-width:650px;color:#24364d;margin-bottom:30px}
+    .hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+    .sahel-art{position:relative;min-height:420px;border-radius:36px;overflow:hidden;box-shadow:var(--shadow);background:linear-gradient(rgba(6,43,85,.02),rgba(6,43,85,.05)),url('https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=1100&q=80') center/cover;}
+    .sahel-art::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,249,239,.08),rgba(6,43,85,.55))}
+    .floating-card{position:absolute;left:28px;bottom:26px;right:28px;background:rgba(255,255,255,.88);backdrop-filter:blur(10px);border-radius:22px;padding:22px;box-shadow:0 12px 25px rgba(0,0,0,.16)}
+    .floating-card strong{display:block;color:var(--navy);font-size:20px}.floating-card span{color:var(--muted);font-size:14px}
+    .stats{position:relative;z-index:2;margin-top:-88px;background:var(--navy);border-radius:28px;padding:32px;display:grid;grid-template-columns:repeat(5,1fr);gap:0;box-shadow:var(--shadow);color:white;overflow:hidden}
+    .stat{text-align:center;border-right:1px solid rgba(255,255,255,.18);padding:6px 10px}.stat:last-child{border-right:0}.stat .icon{font-size:30px;color:var(--gold)}.stat b{display:block;font-size:30px;margin:4px 0}.stat span{font-size:14px;color:#d9e6f4}
+    section{padding:82px 0}.section-title{text-align:center;max-width:850px;margin:0 auto 42px}.section-title h2{font-size:clamp(30px,4vw,46px);color:var(--navy);margin:0 0 12px;letter-spacing:-1px}.section-title p{color:var(--muted);font-size:17px}
+    .twins{display:grid;grid-template-columns:1fr 1fr;gap:24px}.hub-card{position:relative;overflow:hidden;border-radius:var(--radius);padding:34px;background:white;box-shadow:var(--shadow);border:1px solid rgba(6,43,85,.06);min-height:330px}.hub-card.op{background:linear-gradient(135deg,#f8fff8,#eef7f0)}.hub-card.kn{background:linear-gradient(135deg,#fff8ea,#f8e2b4)}.hub-icon{width:70px;height:70px;border-radius:50%;display:grid;place-items:center;background:var(--navy);color:var(--gold);font-size:30px;margin-bottom:20px}.hub-card.op .hub-icon{background:var(--green);color:white}.hub-card h3{color:var(--navy);font-size:26px;margin:0 0 10px}.hub-card ul{padding-left:20px;color:#26364b}.hub-card li{margin:9px 0}
+    .features{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}.feature{background:white;border-radius:20px;padding:26px;box-shadow:0 10px 28px rgba(6,43,85,.08);border:1px solid rgba(6,43,85,.06)}.feature .circle{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:#f2e5cf;color:var(--navy);font-size:24px;margin-bottom:14px}.feature h4{margin:0 0 8px;color:var(--navy)}.feature p{font-size:14px;color:var(--muted);margin:0}
+    .directory{background:linear-gradient(180deg,#fff9ef,#f2e3c7)}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.researcher{background:white;border-radius:24px;padding:24px;box-shadow:var(--shadow);border:1px solid rgba(6,43,85,.07)}.avatar{width:76px;height:76px;border-radius:50%;background:linear-gradient(135deg,var(--navy),var(--gold));display:grid;place-items:center;color:white;font-weight:900;font-size:24px;margin-bottom:14px}.researcher h3{margin:0;color:var(--navy)}.tag{display:inline-block;margin:10px 6px 0 0;padding:7px 10px;border-radius:999px;background:#eef4fb;color:var(--navy);font-size:12px;font-weight:800}.researcher p{color:var(--muted);font-size:14px}
+    .form-wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:28px;align-items:start}.sidebar{background:var(--navy);color:white;border-radius:28px;padding:32px;position:sticky;top:100px;box-shadow:var(--shadow)}.sidebar h3{font-size:30px;margin:0 0 14px}.sidebar p{color:#d8e5f3}.check{display:flex;gap:10px;margin:16px 0;color:#eef6ff}.form-card{background:white;border-radius:30px;padding:32px;box-shadow:var(--shadow);border:1px solid rgba(6,43,85,.07)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.field{margin-bottom:18px}.field label{display:block;font-weight:800;color:var(--navy);font-size:13px;margin-bottom:8px}.field input,.field select,.field textarea{width:100%;border:1px solid #dbe4ef;border-radius:12px;padding:13px 14px;font:inherit;background:#fff;color:#1c2d45}.field textarea{min-height:110px;resize:vertical}.chips{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 20px}.chip{padding:9px 12px;border-radius:999px;border:1px solid #dbe4ef;background:#f8fafc;font-size:13px;font-weight:700;color:#31445d}.full{grid-column:1/-1}
+    .cta{background:linear-gradient(135deg,var(--navy),var(--navy2));color:white;text-align:center;padding:70px 0}.cta h2{font-size:42px;margin:0 0 12px}.cta p{color:#d7e6f5;max-width:760px;margin:0 auto 26px}
+    footer{background:#02172d;color:#c8d7e7;padding:38px 0}.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px}.footer-grid h4{color:white;margin:0 0 10px}.footer-grid p,.footer-grid a{font-size:14px;color:#c8d7e7;display:block;margin:8px 0}.bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:24px;padding-top:18px;font-size:13px;color:#95a9bd;text-align:center}
+    @media(max-width:900px){nav ul,.nav .btn{display:none}.mobile-menu{display:block}.hero-inner,.twins,.form-wrap,.footer-grid{grid-template-columns:1fr}.hero-inner{padding:48px 0 130px}.stats{grid-template-columns:repeat(2,1fr);margin-top:-70px}.stat{border-right:0;border-bottom:1px solid rgba(255,255,255,.14)}.features,.cards{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.sidebar{position:static}h1{letter-spacing:-1px}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="container nav">
+    <a class="brand" href="#top"><div class="logo">✦</div><div>SAHEL<br><small>SCHOLARS NETWORK</small></div></a>
+    <nav><ul><li><a href="#opportunities">Opportunités</a></li><li><a href="#knowledge">Knowledge Hub</a></li><li><a href="#directory">Chercheurs</a></li><li><a href="#profile">Créer un profil</a></li><li><a href="#about">À propos</a></li></ul></nav>
+    <a class="btn btn-primary" href="#profile">Se connecter</a><div class="mobile-menu">☰</div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="container hero-inner">
+      <div>
+        <div class="eyebrow">✦ Plateforme académique sahélienne</div>
+        <h1>Connecter les talents et <span class="gold">valoriser les savoirs du Sahel</span></h1>
+        <p>Sahel Scholars Network relie étudiants, chercheurs, experts et professionnels du Sahel aux opportunités, aux collaborations et aux espaces où les savoirs sahéliens peuvent rayonner.</p>
+        <div class="hero-actions"><a class="btn btn-primary" href="#opportunities">Découvrir les opportunités</a><a class="btn btn-gold" href="#knowledge">Explorer le Knowledge Hub</a></div>
+      </div>
+      <div class="sahel-art"><div class="floating-card"><strong>Une communauté, deux espaces</strong><span>Opportunities Hub pour les opportunités. Knowledge Hub pour les profils, expertises, publications et collaborations.</span></div></div>
+    </div>
+  </section>
+
+  <div class="container stats">
+    <div class="stat"><div class="icon">👥</div><b>5,000+</b><span>Membres visés</span></div>
+    <div class="stat"><div class="icon">🎓</div><b>1,200+</b><span>Opportunités partagées</span></div>
+    <div class="stat"><div class="icon">📚</div><b>850+</b><span>Chercheurs & experts</span></div>
+    <div class="stat"><div class="icon">🌍</div><b>40+</b><span>Pays représentés</span></div>
+    <div class="stat"><div class="icon">🤝</div><b>200+</b><span>Collaborations</span></div>
+  </div>
+
+  <section id="knowledge">
+    <div class="container">
+      <div class="section-title"><h2>Deux espaces, une communauté</h2><p>Une plateforme conçue pour accompagner les talents émergents et rendre visibles les expertises sur le Sahel.</p></div>
+      <div class="twins">
+        <div class="hub-card op" id="opportunities"><div class="hub-icon">🎓</div><h3>Opportunities Hub</h3><p>Trouvez et partagez des opportunités adaptées aux étudiants, doctorants, chercheurs et jeunes professionnels.</p><ul><li>Bourses, masters et doctorats</li><li>Postdocs, emplois et consultances</li><li>Conférences, panels et appels à contributions</li><li>Formations, écoles d’été et mentorat</li></ul><a class="btn btn-green" href="#profile">Publier une opportunité</a></div>
+        <div class="hub-card kn"><div class="hub-icon">🌍</div><h3>Knowledge Hub</h3><p>Valorisez les chercheurs, les savoirs et les expertises sahéliennes à travers un annuaire professionnel.</p><ul><li>Profils de chercheurs et experts</li><li>Publications, projets et CV</li><li>Domaines d’expertise et langues parlées</li><li>Collaborations, médias et consultance</li></ul><a class="btn btn-gold" href="#profile">Créer mon profil</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container">
+      <div class="section-title"><h2>Pourquoi rejoindre SSN ?</h2><p>Parce que les talents du Sahel existent déjà. Le défi est de les rendre visibles, connectés et accessibles.</p></div>
+      <div class="features">
+        <div class="feature"><div class="circle">👁️</div><h4>Visibilité</h4><p>Présentez votre parcours, vos recherches, vos compétences et vos réalisations.</p></div>
+        <div class="feature"><div class="circle">🔗</div><h4>Connexions</h4><p>Élargissez votre réseau académique et professionnel au Sahel et au-delà.</p></div>
+        <div class="feature"><div class="circle">📢</div><h4>Opportunités</h4><p>Accédez à des appels ciblés, pertinents et adaptés à vos besoins.</p></div>
+        <div class="feature"><div class="circle">🌱</div><h4>Impact</h4><p>Contribuez à la circulation des savoirs produits par et sur le Sahel.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="directory" id="directory">
+    <div class="container">
+      <div class="section-title"><h2>Aperçu de l’annuaire</h2><p>Exemple de profils que le Knowledge Hub pourra mettre en avant.</p></div>
+      <div class="cards">
+        <div class="researcher"><div class="avatar">HA</div><h3>Hamissou R. Achaffert</h3><p>Religion, éducation islamique, décolonialité et dynamiques sociales au Sahel.</p><span class="tag">Niger</span><span class="tag">Religion</span><span class="tag">Décolonialité</span></div>
+        <div class="researcher"><div class="avatar">AM</div><h3>Aïcha Maïga</h3><p>Genre, migrations, développement local et transformations sociales au Mali.</p><span class="tag">Mali</span><span class="tag">Genre</span><span class="tag">Migrations</span></div>
+        <div class="researcher"><div class="avatar">IS</div><h3>Ibrahim Salifou</h3><p>Sécurité, gouvernance locale, conflits et résilience communautaire au Sahel central.</p><span class="tag">Burkina Faso</span><span class="tag">Sécurité</span><span class="tag">Gouvernance</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="profile">
+    <div class="container form-wrap">
+      <aside class="sidebar"><h3>Créer un profil chercheur / expert</h3><p>Le formulaire peut servir de première base pour construire un annuaire professionnel des compétences sahéliennes.</p><div class="check">✓ CV, photo et biographie courte</div><div class="check">✓ Publications, projets et expertises</div><div class="check">✓ Disponibilité pour collaboration ou consultance</div><div class="check">✓ Liens LinkedIn, ResearchGate ou Google Scholar</div></aside>
+      <form class="form-card" onsubmit="event.preventDefault(); alert('Merci ! Dans une vraie version, ces informations seront enregistrées dans une base de données.');">
+        <div class="section-title" style="text-align:left;margin:0 0 22px"><h2 style="font-size:32px">Créer mon profil</h2><p>Remplissez les informations principales pour valoriser votre parcours.</p></div>
+        <div class="grid">
+          <div class="field"><label>Prénom(s)</label><input placeholder="Ex : Hamissou Rhissa" required></div><div class="field"><label>Nom</label><input placeholder="Ex : Achaffert" required></div>
+          <div class="field"><label>Pays de résidence</label><select required><option>Sélectionnez votre pays</option><option>Niger</option><option>Mali</option><option>Burkina Faso</option><option>Tchad</option><option>Mauritanie</option><option>Sénégal</option><option>Allemagne</option><option>France</option><option>Autre</option></select></div><div class="field"><label>Ville</label><input placeholder="Ex : Niamey"></div>
+          <div class="field"><label>Email professionnel</label><input type="email" placeholder="nom@institution.edu" required></div><div class="field"><label>Téléphone / WhatsApp</label><input placeholder="+227 90 12 34 56"></div>
+          <div class="field"><label>Institution / Organisation</label><input placeholder="Ex : Université de Niamey"></div><div class="field"><label>Titre / Position</label><input placeholder="Ex : Doctorant, chercheur, consultant"></div>
+          <div class="field full"><label>Site web / Profil public</label><input placeholder="LinkedIn, ResearchGate, Google Scholar, ORCID..."></div>
+        </div>
+        <div class="field"><label>Domaines d’expertise principaux</label><div class="chips"><span class="chip">Sciences sociales</span><span class="chip">Éducation</span><span class="chip">Religion & spiritualité</span><span class="chip">Sécurité & paix</span><span class="chip">Environnement</span><span class="chip">Migrations</span><span class="chip">Gouvernance</span><span class="chip">Genre</span><span class="chip">Santé publique</span><span class="chip">Agriculture & élevage</span></div><input placeholder="Ajoutez vos domaines spécifiques"></div>
+        <div class="field"><label>Biographie courte</label><textarea placeholder="Présentez votre parcours, vos intérêts de recherche et vos objectifs..."></textarea></div>
+        <div class="field"><label>Publications principales</label><textarea placeholder="Ajoutez 3 à 5 publications importantes, avec liens si disponibles..."></textarea></div>
+        <div class="field"><label>Langues parlées</label><input placeholder="Français, anglais, hausa, tamacheq, zarma..."></div>
+        <div class="field"><label>Disponible pour</label><select><option>Collaborations académiques</option><option>Consultance</option><option>Conférences et panels</option><option>Médias et interviews</option><option>Mentorat</option></select></div>
+        <button class="btn btn-primary" type="submit">Envoyer mon profil →</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="cta"><div class="container"><h2>Valoriser les savoirs du Sahel</h2><p>Unir les talents, rendre visibles les expertises, faciliter les collaborations et connecter la nouvelle génération sahélienne aux opportunités globales.</p><a class="btn btn-gold" href="#profile">Rejoindre la plateforme</a></div></section>
+</main>
+
+<footer><div class="container footer-grid"><div><h4>Sahel Scholars Network</h4><p>Connecting Sahelian Talents to Global Opportunities.</p></div><div><h4>Espaces</h4><a href="#opportunities">Opportunities Hub</a><a href="#knowledge">Knowledge Hub</a><a href="#directory">Annuaire des chercheurs</a></div><div><h4>Contact</h4><p>Email : contact@sahelscholars.org</p><p>WhatsApp : +227 XX XX XX XX</p></div></div><div class="container bottom">© 2026 Sahel Scholars Network. Version prototype HTML.</div></footer>
+</body>
+</html>
